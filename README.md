@@ -10,3 +10,5 @@ Installation : copier config/connexion.exemple.php en config/connexion.local.php
 travaille de ways et mattias
 Toujours faire 'git pull --no-rebase --no-edit origin main' avant de commencer
 une fois la séance terminé faire 'push origin '
+Phrase de présentation : Découvrez les activités du campus.
+
