@@ -1,9 +1,8 @@
 <?php
-
 $serveur = "localhost";
-$nomBDD = "wse_boite_a_idée";
-$utilisateur = "ways";
-$motDePasse = "admin";
+$nomBDD = "campus_activites";
+$utilisateur = "";
+$motDePasse = "";
 $dsn = "mysql:host=" . $serveur
     . ";dbname=" . $nomBDD
     . ";charset=utf8mb4";

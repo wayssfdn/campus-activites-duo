@@ -1,0 +1,134 @@
+Projet Campus : plan de travail PC 1 / PC 2
+
+Dec 7, 2026 · @Ways
+
+Principe et règles
+
+Chacun travaille chez soi, sur sa propre base locale, et ne touche qu'à ses propres fichiers. On se retrouve sur GitHub (dépôt campus-activites-duo, branche main).
+
+- PC 1 = Ways · PC 2 = Mattias
+- Un fichier = un propriétaire. Tu ne modifies pas un fichier de l'autre sans le prévenir. C'est ça qui évite les conflits.
+- Les fichiers partagés (README, menu entete.php) : on prévient l'autre avant d'y toucher, et on fait un petit commit tout de suite.
+- Un commit = un objectif, message au format action + élément + précision.
+- Jamais de mot de passe dans le dépôt : il reste dans config/connexion.local.php, ignoré par Git.
+
+Routine à chaque séance chez soi :
+
+1. git status puis git pull --no-rebase --no-edit origin main
+2. Travailler, tester dans le navigateur
+3. git add <fichiers> puis git commit -m "..."
+4. git push origin main (refusé ? faire le pull, vérifier, puis renvoyer)
+5. Prévenir l'autre de ce qui est fini et de ce qu'il doit tester
+
+Phase 0 : installation (les deux PC, chacun chez soi)
+
+Chaque PC doit avoir sa propre base locale avant de coder. Git ne partage pas la base de données, seulement les fichiers.
+
+PC 1, une seule fois avant tout : remettre le modèle de connexion supprimé par erreur et retirer src/bdd/bdd.php (fichier d'un autre TP), puis push.
+
+git restore --source=475b557~1 config/connexion.exemple.php
+git rm src/bdd/bdd.php
+git add config/connexion.exemple.php
+git commit -m "Restaurer le modele de connexion et retirer bdd.php"
+git push origin main
+
+Puis sur chaque PC :
+
+- [ ] git pull --no-rebase --no-edit origin main
+- [ ] Démarrer MariaDB : sudo systemctl start mariadb
+- [ ] Vérifier PDO : php -m | grep pdo_mysql doit afficher pdo_mysql
+- [ ] Importer sql/01_activite.sql dans phpMyAdmin (onglet Importer, ou SQL sans base sélectionnée)
+- [ ] Vérifier : base campus_activites, table activite, 4 lignes
+- [ ] cp config/connexion.exemple.php config/connexion.local.php, puis y mettre son utilisateur et son mot de passe MariaDB
+- [ ] git status --ignored : connexion.local.php doit être dans Ignored files
+- [ ] Lancer php -S localhost:8000 -t public et ouvrir http://localhost:8000
+
+C'est le seul moment où chacun fait la même chose.
+
+Étape 1 : catalogue et fiche
+
+PC 1 fait le catalogue, PC 2 fait la fiche d'une activité. Les deux fichiers sont différents, donc vous pouvez coder en même temps sans conflit.
+
+À se mettre d'accord avant de commencer : l'adresse de la fiche sera activite.php?id=<numéro>.
+
+|  | PC 1 (Ways) | PC 2 (Mattias) |
+| Fichier | public/activites.php | public/activite.php (nouveau) |
+| Tâche 1 | Charger src/bdd/connexion.php avec __DIR__, appeler connecterBase(), remplacer demo.php par une requête qui affiche toutes les activités | Lire l'id reçu dans l'URL et vérifier que c'est un nombre entier positif |
+| Tâche 2 | N'afficher que les activités à venir, triées de la plus proche à la plus lointaine | Chercher l'activité avec une requête préparée et afficher ses infos |
+| Tâche 3 | Afficher un message si la liste est vide | Afficher un message si l'id est invalide ou si l'activité n'existe pas |
+| Tâche 4 | Ajouter sur chaque carte un lien vers activite.php?id=... | Ajouter un lien « Retour au catalogue » |
+| Commits | 1 commit par tâche, puis push | 1 commit par tâche, puis push |
+
+Tests croisés (après le pull) : chacun teste le travail de l'autre sur son propre PC.
+
+- [ ] PC 2 teste le catalogue : 3 activités affichées, le Tournoi du campus (passé) n'apparaît pas
+- [ ] PC 1 teste la fiche : activite.php?id=2 marche, ?id=99 et ?id=abc affichent un message clair
+- [ ] Les deux : changer un titre dans phpMyAdmin, recharger la page, le nouveau titre s'affiche, puis remettre l'ancien
+
+Point de contrôle : les deux PC lancent le projet, affichent les activités de leur base locale et ouvrent une fiche.
+
+Étape 2 : schéma de données
+
+Chacun prépare une partie chez soi, puis vous mettez tout en commun avant de le montrer à la prof. Rien n'est codé avant sa validation. En attendant, continuez l'étape 1 et ses tests.
+
+À modéliser : catégorie, compte (nom, prénom, email unique), activité (avec son état, sa catégorie, son organisateur) et inscription (date, un seul compte par activité).
+
+|  | PC 1 (Ways) | PC 2 (Mattias) |
+| Chez soi | Dictionnaire des données dans docs/dictionnaire.md : chaque donnée, son sens, son format, ses contraintes | MCD (entités, associations, cardinalités justifiées), exporté en image dans docs/ |
+| Ensemble | Modèle relationnel : clés primaires, clés étrangères, contrainte d'unicité sur l'inscription | Même chose, à deux |
+| Oral | Savoir expliquer comment retrouver les participants d'une activité | Savoir expliquer comment empêcher une double inscription |
+
+Après validation par la prof :
+
+- [ ] PC 1 écrit sql/02_evolution.sql et met à jour le README (ordre d'import, rattachement des 4 activités à une catégorie et à un organisateur)
+- [ ] PC 2 reconstruit sa base en suivant uniquement le README. Si ça bloque, le README doit être corrigé.
+
+Les deux doivent savoir expliquer tout le schéma : la prof interroge chacun.
+
+Étape 3 : les parcours
+
+PC 1 fait les comptes puis le parcours participant, PC 2 fait le filtre, la fiche enrichie puis le parcours organisateur. Les comptes passent en premier, car les deux parcours en ont besoin.
+
+À se mettre d'accord avant de commencer : le membre connecté est stocké dans $_SESSION['compte_id']. En attendant que la connexion de PC 1 soit prête, PC 2 peut tester en mettant provisoirement un id à la main en haut de sa page, puis en l'enlevant avant le commit.
+
+| Ordre | PC 1 (Ways) | PC 2 (Mattias) |
+| 1 | Formulaire d'inscription au site : email valide et unique, mot de passe haché avec password_hash | Filtre par catégorie sur le catalogue |
+| 2 | Connexion avec password_verify, session, déconnexion | Fiche : catégorie + nombre de places restantes |
+| 3 | S'inscrire à une activité à venir, ouverte, avec des places | Créer une activité : catégorie existante, date future, capacité > 0 |
+| 4 | Refuser une double inscription, une activité complète, passée ou annulée, avec un message clair | « Mes activités organisées » + liste des inscrits |
+| 5 | « Mes inscriptions » + se désister (libère une place, les activités annulées restent signalées) | Modifier ou annuler ses propres activités (capacité jamais sous le nombre d'inscrits) |
+
+Règles de sécurité, pour les deux : POST pour toute modification, requêtes préparées pour toute valeur reçue, htmlspecialchars pour tout ce qu'on affiche, et vérifier les droits dans le PHP même si quelqu'un change un id à la main dans l'URL.
+
+Avant chaque push : tester sa fonctionnalité. Après chaque pull : tester celle de l'autre.
+
+Fichiers partagés, tests et rendu
+
+Trois fichiers sont touchés par les deux : on prévient l'autre avant, on fait un petit commit, on push tout de suite.
+
+| Fichier partagé | Pourquoi les deux y touchent |
+| src/inclusions/entete.php | Liens du menu (connexion, mes inscriptions, mes activités) |
+| README.md | Instructions d'installation et d'import |
+| docs/tests.md | Résultats des tests ci-dessous |
+
+Tests à consigner dans docs/tests.md (le testeur est celui qui n'a pas codé la fonctionnalité) :
+
+| Situation | Résultat attendu | Testé par |
+| Fiche avec un id inexistant | Un message clair s'affiche | PC 1 |
+| S'inscrire à une activité ouverte avec des places | L'inscription apparaît, une place est occupée | PC 2 |
+| Se réinscrire, ou activité complète | Refusé, le nombre d'inscrits reste correct | PC 2 |
+| Se désister | L'inscription disparaît, une place se libère | PC 2 |
+| Modifier l'activité d'un autre compte (id changé à la main) | Refusé | PC 1 |
+| Annuler une activité | Signalée aux inscrits, plus d'inscription possible | PC 1 |
+
+Rendu avant les vacances :
+
+- [ ] Catalogue relié à la base + fiche (étape 1)
+- [ ] Schéma validé par la prof, versionné dans docs/
+- [ ] Scripts sql/01_activite.sql et sql/02_evolution.sql
+- [ ] README à jour (installation, ordre d'import)
+- [ ] Un premier parcours complet
+- [ ] Liste des parcours testés (docs/tests.md)
+- [ ] Adresse du dépôt GitHub + identifiant du commit livré (git log --oneline, la première ligne)
+
+Rendu après les vacances : nouveau commit livré, parcours complétés, corrections notées dans docs/suivi.md.
