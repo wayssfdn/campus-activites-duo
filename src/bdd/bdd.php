@@ -1,8 +1,8 @@
 <?php
 $serveur = "localhost";
 $nomBDD = "campus_activites";
-$utilisateur = "";
-$motDePasse = "";
+$utilisateur = "ways";
+$motDePasse = "admin";
 $dsn = "mysql:host=" . $serveur
     . ";dbname=" . $nomBDD
     . ";charset=utf8mb4";

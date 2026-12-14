@@ -2,9 +2,9 @@
 
 function connecterBase(): PDO
 {
-    $fichier = __DIR__ . '/../../config/connexion.local.php';
+    $fichier = __DIR__ . '/../../config/connexion.php';
     if (!is_file($fichier)) {
-        throw new RuntimeException('Créez config/connexion.local.php à partir du modèle.');
+        throw new RuntimeException('Créez config/connexion.php à partir du modèle.');
     }
 
     $config = require $fichier;
