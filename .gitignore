@@ -1,4 +1,4 @@
-/config/connexion.php
+/config/connexion.local.php
 /tmp/
 *.log
 /.idea/
