@@ -6,6 +6,6 @@ body { background: #0f1724; color: #e6ecf5; }
 .hero { background: #1b2a44; border-radius: 1rem; padding: clamp(1.5rem, 5vw, 4rem); }
 .eyebrow { color: #7da8ee; font-size: .8rem; font-weight: 700; letter-spacing: .12em; }
 .catalogue .card { border: 1px solid #2a3850; border-radius: .75rem; background: #172234; }
-.catalogue .card-body { padding: 1.25rem; }
+.catalogue .card-body { padding: 1.25rem; color:white; }
 .catalogue article { margin-bottom: .75rem; }
 .site-footer { padding-block: 1.25rem; color: #9aa9c0; border-top: 1px solid #2a3850; }
