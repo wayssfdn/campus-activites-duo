@@ -10,5 +10,8 @@ require __DIR__ . '/../src/inclusions/entete.php';
         <a class="btn btn-primary" href="activites.php">Consulter le catalogue. ;)</a>
         <p>Les inscriptions ouvrent chaque lundi. ;)</p>
     </section>
+    <section>
+        <a  href="activite_creer.php">pour test la page activite_cree</a>
+    </section>
 </main>
 <?php require __DIR__ . '/../src/inclusions/pied.php'; ?>
