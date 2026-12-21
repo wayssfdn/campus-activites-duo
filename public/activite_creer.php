@@ -7,7 +7,7 @@ require __DIR__ . '/../src/inclusions/entete.php';
 ?>
     <main class="container py-5">
         <h1>Créer une activité</h1>
-        <form method="post">
+        <form method="post" action="../src/traitements/ajouterActivite.php">
             <label for="titre">Titre</label>
             <input type="text" name="titre" id="titre" required> <br>
 

@@ -23,5 +23,6 @@ require __DIR__ . '/../src/inclusions/entete.php';
             </article>
         <?php endforeach; ?>
     </div>
+    <a  href="activite_creer.php">pour test la page activite_cree</a>
 </main>
 <?php require __DIR__ . '/../src/inclusions/pied.php'; ?>
