@@ -1,0 +1,53 @@
+<?php
+session_start();
+$_SESSION['compte_id'] = 1; //  en attendant la connexion de Mattias
+
+require __DIR__ . '/../bdd/connexion.php';
+$pdo = connecterBase();
+$id = (int) ($_POST["id"] ?? 0);
+
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    if (isset($_POST["titre"]) &&
+        isset($_POST["description"]) &&
+        isset($_POST["date"]) &&
+        isset($_POST["lieu"]) &&
+        isset($_POST["capacite"]) &&
+        isset($_POST["ref_categorie"])) {
+
+        $titre = trim($_POST["titre"]);
+        $description = trim($_POST["description"]);
+        $date = trim($_POST["date"]);
+        $lieu = trim($_POST["lieu"]);
+        $capacite = (int) $_POST["capacite"];
+        $ref_categorie = (int) $_POST["ref_categorie"];
+
+        if ($id > 0 &&
+            $titre != "" &&
+            $description != "" &&
+            $date != "" &&
+            $lieu != "" &&
+            $capacite > 0 &&
+            $ref_categorie > 0) {
+
+            $sql = "UPDATE activite 
+                    SET titre = :titre, description = :description, date_activite = :date_activite, lieu = :lieu, capacite = :capacite, ref_categorie = :ref_categorie  
+                    WHERE ref_compte = :compte AND id = :id";
+            $req = $pdo->prepare($sql);
+            $req->execute([
+                "titre" => $titre,
+                "description" => $description,
+                "date_activite" => $date,
+                "lieu" => $lieu,
+                "capacite" => $capacite,
+                "ref_categorie" => $ref_categorie,
+                "compte" => $_SESSION['compte_id'],
+                "id" => $id
+            ]);
+            header('Location: ../../public/mes_activites.php', true, 302);
+            exit();
+        }
+    }
+}
+header('Location: ../../public/activite_modifier.php?id='.$id, true, 302);
+exit();

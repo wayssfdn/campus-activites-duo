@@ -11,6 +11,12 @@
 <header class="site-header">
     <nav class="container site-nav" aria-label="Navigation principale">
         <a class="brand" href="index.php">Campus activités</a>
-        <a href="activites.php">Catalogue</a>
+        <a class="brand" href="activites.php">Catalogue</a>
+        <a class="brand" href="mes_activites.php">Mes activite</a>
+        <a class="brand" href="activite_creer.php">Crée</a>
+    </nav>
+    <nav>
+
+
     </nav>
 </header>
