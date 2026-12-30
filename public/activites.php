@@ -8,6 +8,7 @@ require __DIR__ . '/../src/inclusions/entete.php';
 ?>
 <main class="container py-5">
     <h1>Catalogue des activités</h1>
+    <a href="index.php" class="btn btn-secondary mb-3">Retour</a>
     <div class="catalogue row g-3">
         <?php foreach ($activites as $activite): ?>
             <article class="col-md-6 col-lg-4">

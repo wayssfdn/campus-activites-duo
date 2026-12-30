@@ -14,6 +14,7 @@
         <a class="brand" href="activites.php">Catalogue</a>
         <a class="brand" href="mes_activites.php">Mes activite</a>
         <a class="brand" href="activite_creer.php">Crée</a>
+        <a class="brand" href="connexion.php">Connexion</a>
     </nav>
     <nav>
 
