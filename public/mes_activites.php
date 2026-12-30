@@ -32,6 +32,7 @@ require __DIR__ . '/../src/inclusions/entete.php';
                                 <input type="hidden" name="id" value="<?= (int) $activite['id'] ?>">
                                 <button type="submit">Annuler</button>
                             </form>
+                            
                         </div>
                     </div>
                 </article>
