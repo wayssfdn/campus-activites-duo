@@ -38,6 +38,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $ref_categorie > 0 &&
             strtotime($date) > time()) {
 
+
+            $req = $pdo->prepare('SELECT COUNT(*) FROM inscription WHERE ref_activite = :id');
+            $req->execute(['id' => $id]);
+            $nbInscrits = (int) $req->fetchColumn();
+
+            if ($capacite < $nbInscrits) {
+                header('Location: ../../public/activite_modifier.php?id=' . $id . '&erreur=capacite', true, 302);
+                exit();
+            }
             $sql = "UPDATE activite 
                     SET titre = :titre, description = :description, date_activite = :date_activite, lieu = :lieu, capacite = :capacite, ref_categorie = :ref_categorie  
                     WHERE ref_compte = :compte AND id = :id";
