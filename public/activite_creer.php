@@ -6,6 +6,9 @@ $categories = $pdo->query('SELECT id_categorie, nom FROM categorie')->fetchAll()
 require __DIR__ . '/../src/inclusions/entete.php';
 ?>
     <main class="container py-5">
+        <?php if (($_GET['erreur'] ?? '') === 'date'): ?>
+            <p class="text-danger">La date de l'activité doit être dans le futur.</p>
+        <?php endif; ?>
         <h1>Créer une activité</h1>
         <form method="post" action="../src/traitements/ajouterActivite.php">
             <label for="titre">Titre</label>

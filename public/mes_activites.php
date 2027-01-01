@@ -27,6 +27,8 @@ require __DIR__ . '/../src/inclusions/entete.php';
                             <p class="mb-0"><?= htmlspecialchars($activite['lieu'], ENT_QUOTES, 'UTF-8') ?> · <?= (int) $activite['capacite'] ?> places</p>
                             <p class="mb-0">État : <?= htmlspecialchars($activite['etat'], ENT_QUOTES, 'UTF-8') ?></p>
                             <a class="btn btn-sm btn-outline-light mt-2" href="activite_modifier.php?id=<?= (int) $activite['id'] ?>">Modifier</a>
+                            <a class="btn btn-sm btn-outline-light mt-2" href="activite_inscrits.php?id=<?= (int) $activite['id'] ?>">voir les inscrits</a>
+
 
                             <form method="post" action="../src/traitements/annulerActivite.php">
                                 <input type="hidden" name="id" value="<?= (int) $activite['id'] ?>">

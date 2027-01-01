@@ -1,6 +1,6 @@
 # Modèle de données - Portail des activités du campus
 
-Schéma validé par le professeur le 14/12/2026. Le MCD est dans `docs/mcd.png`.
+Le MCD est dans `docs/MCD.png`.
 
 ## Modèle relationnel
 

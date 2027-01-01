@@ -21,6 +21,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $lieu = trim($_POST["lieu"]);
         $capacite = (int) $_POST["capacite"];
         $ref_categorie = (int) $_POST["ref_categorie"];
+        if (strtotime($date) <= time()) {
+            header('Location: ../../public/activite_modifier.php?id=' . $id . '&erreur=date', true, 302);
+            exit();
+        }
 
         if ($id > 0 &&
             $titre != "" &&
@@ -28,7 +32,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $date != "" &&
             $lieu != "" &&
             $capacite > 0 &&
-            $ref_categorie > 0) {
+            $ref_categorie > 0 &&
+            strtotime($date) > time()) {
 
             $sql = "UPDATE activite 
                     SET titre = :titre, description = :description, date_activite = :date_activite, lieu = :lieu, capacite = :capacite, ref_categorie = :ref_categorie  

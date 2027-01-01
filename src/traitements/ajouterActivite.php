@@ -20,12 +20,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $capacite = (int) $_POST["capacite"];
         $ref_categorie = (int) $_POST["ref_categorie"];
 
+        if (strtotime($date) <= time()) {
+            header('Location: ../../public/activite_creer.php?erreur=date', true, 302);
+            exit();
+        }
         if ($titre != "" &&
             $description != "" &&
             $date != "" &&
             $lieu != "" &&
             $capacite > 0 &&
-            $ref_categorie > 0) {
+            $ref_categorie > 0 &&
+            strtotime($date) > time()) {
 
             $sql = "INSERT INTO activite (titre, description, date_activite, lieu, capacite, ref_categorie, ref_compte)
                     VALUES (:titre, :description, :date, :lieu, :capacite, :ref_categorie, :ref_compte)";

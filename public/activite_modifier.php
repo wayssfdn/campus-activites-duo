@@ -22,6 +22,9 @@ $categories = $pdo->query('SELECT id_categorie, nom FROM categorie')->fetchAll()
 
 <main class="container py-5">
     <h1>Modifier une activité</h1>
+    <?php if (($_GET['erreur'] ?? '') === 'date'): ?>
+        <p class="text-danger">La date de l'activité doit être dans le futur.</p>
+    <?php endif; ?>
 
     <?php if (!$activite): ?>
         <p>Activité introuvable, ou elle ne vous appartient pas.</p>
