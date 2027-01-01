@@ -1,3 +1,8 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+?>
 <!doctype html>
 <html lang="fr">
 <head>
@@ -14,10 +19,12 @@
         <a class="brand" href="activites.php">Catalogue</a>
         <a class="brand" href="mes_activites.php">Mes activite</a>
         <a class="brand" href="activite_creer.php">Crée</a>
-        <a class="brand" href="connexion.php">Connexion</a>
-    </nav>
-    <nav>
 
-
+        <?php if (isset($_SESSION['compte_id'])): ?>
+            <span class="brand"><?= htmlspecialchars(($_SESSION['prenom'] ?? '') . ' ' . ($_SESSION['nom'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span>
+            <a class="brand" href="../src/traitements/deconnexion.php">Se déconnecter</a>
+        <?php else: ?>
+            <a class="brand" href="connexion.php">Connexion</a>
+        <?php endif; ?>
     </nav>
 </header>

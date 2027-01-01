@@ -1,6 +1,9 @@
 <?php
 session_start();
-$_SESSION['compte_id'] = 1; //  en attendant la connexion de Mattias
+if (!isset($_SESSION['compte_id'])) {
+    header('Location: ../../public/connexion.php', true, 302);
+    exit();
+}
 
 require __DIR__ . '/../bdd/connexion.php';
 $pdo = connecterBase();
