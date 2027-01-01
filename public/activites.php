@@ -13,7 +13,7 @@ require __DIR__ . '/../src/inclusions/entete.php';
 
 
 <?php if (!$activites): ?>
-    <p>Activité introuvable...</p>
+    <p class="lead">Activité introuvable...</p>
 <?php else: ?>
     <main class="container py-5">
         <h1>Catalogue des activités</h1>
@@ -27,6 +27,7 @@ require __DIR__ . '/../src/inclusions/entete.php';
                             <p><?= htmlspecialchars($activite['description'], ENT_QUOTES, 'UTF-8') ?></p>
                             <p class="mb-0"><strong><?= date('d/m/Y à H\hi', strtotime($activite['date_activite'])) ?></strong></p>
                             <p class="mb-0"><?= htmlspecialchars($activite['lieu'], ENT_QUOTES, 'UTF-8') ?> · <?= (int) $activite['capacite'] ?> places</p>
+                            <a class="btn btn-sm btn-outline-light mt-2" href="activite_detail.php?id=<?= (int) $activite['id'] ?>">Voir la fiche</a>
                         </div>
                     </div>
                 </article>
