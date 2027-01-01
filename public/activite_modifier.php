@@ -25,6 +25,9 @@ $categories = $pdo->query('SELECT id_categorie, nom FROM categorie')->fetchAll()
     <?php if (($_GET['erreur'] ?? '') === 'date'): ?>
         <p class="text-danger">La date de l'activité doit être dans le futur.</p>
     <?php endif; ?>
+    <?php if (($_GET['erreur'] ?? '') === 'capacite'): ?>
+        <p class="text-danger">La capacité ne peut pas être inférieure au nombre d'inscrits.</p>
+    <?php endif; ?>
 
     <?php if (!$activite): ?>
         <p>Activité introuvable, ou elle ne vous appartient pas.</p>
