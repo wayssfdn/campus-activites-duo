@@ -4,6 +4,11 @@ require __DIR__ . '/../src/bdd/connexion.php';
 $pdo = connecterBase();
 $categories = $pdo->query('SELECT id_categorie, nom FROM categorie')->fetchAll();
 require __DIR__ . '/../src/inclusions/entete.php';
+session_start();
+if (!isset($_SESSION['compte_id'])) {
+    header('Location: connexion.php', true, 302);
+    exit();
+}
 ?>
     <main class="container py-5">
         <?php if (($_GET['erreur'] ?? '') === 'date'): ?>
