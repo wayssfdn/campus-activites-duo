@@ -6,12 +6,24 @@ $requete = $pdo->query("SELECT id, titre, description, date_activite, lieu, capa
                         WHERE etat = 'ouverte' AND date_activite > NOW()
                         ORDER BY date_activite");
 $activites = $requete->fetchAll();
+$categories = $pdo->query('SELECT id_categorie, nom FROM categorie')->fetchAll();
+
 
 require __DIR__ . '/../src/inclusions/entete.php';
 ?>
     <main class="container py-5">
         <h1>Catalogue des activités</h1>
         <a href="index.php" class="btn btn-secondary mb-3">Retour</a>
+
+        <form method="get">
+            <select name="categorie">
+                <?php foreach ($categories as $categorie): ?>
+                    <option>
+                        <p>activites.php?categorie=2</p>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+        </form>
 
         <?php if (empty($activites)): ?>
             <p class="lead">Aucune activité à venir pour le moment.</p>
